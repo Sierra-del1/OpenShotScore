@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+*.pyc
+*.gz
+*.npy
+*.zip
+*.docx
+*.pdf
+*.json
+private*/
+ratings_*.csv
+manifest.csv
+key.csv
+shots.csv
+local_features.csv
+OpenShotScore.html

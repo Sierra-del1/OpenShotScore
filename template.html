@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>OpenShotScore · 罚球动作独立试评</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<header>
+ <div class="bar wrap">
+  <div class="brand">
+   <svg viewBox="0 0 40 40" width="35" height="35" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+    <circle cx="20" cy="20" r="17" fill="#07675f" stroke="none"/>
+    <g stroke="#e4fff9" stroke-width="1.7"><path d="M4 22Q20 28 30 6M9 7Q10 23 29 34M16 3Q18 14 36 16M6 31Q20 18 20 37"/></g>
+   </svg>
+   <strong>OpenShotScore</strong><span>专家独立试评</span>
+  </div>
+  <div class="identity">
+   <label for="rater">评审编号</label>
+   <input id="rater" placeholder="个人代号" maxlength="64" autocomplete="off" spellcheck="false" aria-label="评审编号">
+   <button id="start" class="outline">开始 / 继续</button>
+   <button id="export" class="primary" disabled>
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    导出 CSV
+   </button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="heading">
+  <div><h1>罚球动作评议</h1><p>依据双视角骨架独立判断，无法辨认的项目请选择 NA。</p></div>
+  <div class="progress"><div>已完成 <strong id="done">0 / 30</strong></div><progress value="0" max="30" id="percent">0 / 30</progress></div>
+ </section>
+ <div class="layout">
+  <section class="screen">
+   <div class="screenhead">
+    <label>样本 <select id="choose" aria-label="选择罚球样本"></select></label>
+    <span class="legend"><i></i>左侧肢体<i></i>右侧肢体<i></i>篮球</span>
+   </div>
+   <div id="views">
+    <div class="view"><span>正面</span><canvas id="front" aria-label="正面骨架投影"></canvas></div>
+    <div class="view"><span>侧面 · 投篮方向 →</span><canvas id="side" aria-label="右侧面骨架投影"></canvas></div>
+   </div>
+   <div class="transport">
+    <div class="timeline"><input id="seek" type="range" min="0" max="108" value="0" aria-label="拖动查看动作帧"></div>
+    <div class="playbar">
+     <button class="transport-button" id="play" aria-label="播放" title="播放或暂停（空格）"></button>
+     <button class="step" id="prevFrame" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 4h2v16H4zM19 4 8 12l11 8z"/></svg></button>
+     <button class="step" id="nextFrame" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 4h2v16h-2zM5 4l11 8-11 8z"/></svg></button>
+     <output id="frame">0 / 109</output>
+     <button id="anchor" title="跳至球腕分离参考帧。此处为算法定位，非精确离手时刻。">分离参考帧</button>
+     <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option></select>
+    </div>
+   </div>
+  </section>
+  <section class="sheet">
+   <div class="sheethead">
+    <h2>动作评分</h2><button id="guide" class="link">查看各档标准 ↗</button>
+   </div>
+   <div class="help" id="help">输入评审编号后点击“开始 / 继续”，即可填写评分。</div>
+   <div id="rows"></div>
+   <label class="reason">评议说明 <span id="why">选择 NA 时请注明项目和原因</span>
+   <textarea id="reason" maxlength="600" rows="2" disabled placeholder="记录观察到的动作，勿填写姓名。"></textarea>
+   </label>
+   <div class="sheetbar">
+    <output id="saved">尚未开始</output>
+    <button class="outline" id="prev">上一条</button>
+    <button class="primary" id="next">下一条 →</button>
+   </div>
+  </section>
+ </div>
+ <section class="footnote">
+  <div>60 Hz 三维轨迹投影，非实拍视频。球腕分离参考帧之后仅显示人体。</div>
+  <div class="utils">
+   <button class="link" id="backup" disabled>备份进度</button><button class="link" id="reopen">恢复进度</button>
+   <input type="file" id="file" hidden accept=".json,application/json">
+   <button class="link" id="about">使用与来源</button>
+  </div>
+ </section>
+ <div id="reviewStatus" role="status" aria-live="polite"></div>
+</main>
+<dialog id="details"><div class="dbar"><h2 id="dtitle"></h2><button id="close" class="outline">关闭</button></div><div id="content"></div></dialog>
+<script type="application/json" id="payload">__CLIP_JSON__</script>
+<script>
+const SET_ID = "__SET_ID__";
+__SCRIPT__
+</script>
+</body>
+</html>
